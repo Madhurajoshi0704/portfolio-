@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhura Joshi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1B1A;
+    --bg-soft:#152422;
+    --paper:#FBF7EF;
+    --paper-dim:#EFE9DB;
+    --teal:#3F8F7E;
+    --teal-bright:#6FBBA8;
+    --amber:#D69A52;
+    --slate:#8A9290;
+    --line:rgba(255,255,255,0.08);
+    --max:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    font-size:16px;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  /* ===== Layout shell ===== */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  section{position:relative;padding:96px 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  /* ===== Pipeline rail ===== */
+  .pipeline{position:absolute;left:0;top:0;bottom:0;width:32px;display:flex;justify-content:center;}
+  .pipeline::before{
+    content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;
+    background:linear-gradient(to bottom, transparent, var(--teal) 8%, var(--teal) 92%, transparent);
+    opacity:0.35;
+  }
+  .pipeline .node{
+    position:absolute;top:96px;left:50%;transform:translateX(-50%);
+    width:11px;height:11px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--teal-bright);
+  }
+  @media (max-width:880px){.pipeline{display:none;}}
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,27,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+  .nav-mark{font-family:'Fraunces',serif;font-size:19px;font-weight:600;letter-spacing:-0.01em;}
+  .nav-mark span{color:var(--amber);}
+  .nav-links{display:flex;gap:28px;font-size:14px;}
+  .nav-links a{color:var(--slate);text-decoration:none;transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--paper);}
+  @media (max-width:700px){.nav-links{display:none;}}
+
+  /* ===== Hero ===== */
+  .hero{padding:120px 0 100px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal-bright);
+    text-transform:lowercase;letter-spacing:0.04em;margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;}
+  .hero h1{
+    font-size:clamp(40px,7vw,72px);line-height:1.08;font-weight:500;
+    max-width:900px;
+  }
+  .hero h1 em{font-style:italic;color:var(--teal-bright);}
+  .hero p.lede{
+    max-width:600px;margin-top:28px;font-size:18px;color:var(--slate);line-height:1.75;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;
+  }
+  .hero-meta .item{font-size:14px;}
+  .hero-meta .item .label{color:var(--slate);font-size:12px;text-transform:lowercase;margin-bottom:4px;}
+  .hero-meta .item .val{font-family:'JetBrains Mono',monospace;font-size:15px;}
+  .hero-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:2px;font-size:14px;font-weight:500;
+    text-decoration:none;transition:all .2s;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--teal-bright);color:var(--bg);}
+  .btn-primary:hover{background:var(--paper);}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--teal-bright);color:var(--teal-bright);}
+
+  /* ===== Section heads ===== */
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:56px;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);}
+  .section-head h2{font-size:clamp(28px,4vw,38px);}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate);
+    text-transform:lowercase;margin-left:auto;text-align:right;
+  }
+  @media (max-width:600px){.section-tag{display:none;}}
+
+  /* ===== Summary ===== */
+  .summary-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;}
+  .summary-grid .lead-text{font-size:20px;line-height:1.85;font-family:'Fraunces',serif;font-weight:400;color:var(--paper-dim);}
+  .summary-grid .lead-text strong{font-weight:500;color:var(--teal-bright);}
+  .stat-stack{display:flex;flex-direction:column;gap:24px;}
+  .stat{border-left:2px solid var(--teal);padding-left:18px;}
+  .stat .num{font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--amber);}
+  .stat .desc{font-size:13px;color:var(--slate);margin-top:4px;}
+  @media (max-width:880px){.summary-grid{grid-template-columns:1fr;gap:40px;}}
+
+  /* ===== Education ===== */
+  .edu-table{width:100%;border-collapse:collapse;font-size:15px;}
+  .edu-table th{
+    text-align:left;font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--slate);text-transform:lowercase;font-weight:400;
+    padding:0 0 14px;border-bottom:1px solid var(--line);
+  }
+  .edu-table td{padding:18px 0;border-bottom:1px solid var(--line);vertical-align:top;}
+  .edu-table tr:last-child td{border-bottom:none;}
+  .edu-table .prog{font-family:'Fraunces',serif;font-size:17px;}
+  .edu-table .inst{color:var(--slate);font-size:13px;margin-top:3px;}
+  .edu-table .score{font-family:'JetBrains Mono',monospace;color:var(--teal-bright);text-align:right;}
+  .edu-table .yr{font-family:'JetBrains Mono',monospace;color:var(--slate);text-align:right;}
+  .edu-table td:last-child, .edu-table th:last-child{text-align:right;}
+
+  .achv-list{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;}
+  .achv-list li{
+    list-style:none;display:flex;gap:14px;font-size:14px;color:var(--paper-dim);
+    line-height:1.6;
+  }
+  .achv-list li::before{content:'⟶';color:var(--amber);font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+  @media (max-width:700px){.achv-list{grid-template-columns:1fr;}}
+
+  /* ===== Skills ===== */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .skill-card{
+    border:1px solid var(--line);padding:26px 24px;border-radius:2px;
+    background:var(--bg-soft);transition:border-color .2s;
+  }
+  .skill-card:hover{border-color:var(--teal);}
+  .skill-card h3{font-size:15px;font-weight:500;color:var(--teal-bright);margin-bottom:14px;
+    text-transform:lowercase;letter-spacing:0.02em;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    border:1px solid var(--line);padding:5px 10px;border-radius:2px;color:var(--paper-dim);
+  }
+  @media (max-width:880px){.skills-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.skills-grid{grid-template-columns:1fr;}}
+
+  /* ===== Certifications ===== */
+  .cert-row{display:flex;flex-direction:column;}
+  .cert-item{
+    display:grid;grid-template-columns:1fr auto;align-items:center;
+    padding:20px 0;border-bottom:1px solid var(--line);gap:20px;
+  }
+  .cert-row .cert-item:last-child{border-bottom:none;}
+  .cert-item h4{font-size:17px;font-weight:400;}
+  .cert-item .badge{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);
+    border:1px solid rgba(214,154,82,0.35);padding:5px 12px;border-radius:2px;
+    white-space:nowrap;text-transform:lowercase;
+  }
+
+  /* ===== Experience / timeline ===== */
+  .timeline{display:flex;flex-direction:column;gap:48px;}
+  .tl-item{display:grid;grid-template-columns:160px 1fr;gap:32px;}
+  .tl-item .when{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);
+    padding-top:4px;
+  }
+  .tl-item h3{font-size:21px;margin-bottom:4px;}
+  .tl-item .org{color:var(--slate);font-size:14px;margin-bottom:14px;}
+  .tl-item ul{padding-left:18px;}
+  .tl-item ul li{margin-bottom:8px;font-size:15px;color:var(--paper-dim);line-height:1.7;}
+  .tl-item ul li::marker{color:var(--teal);}
+  @media (max-width:700px){.tl-item{grid-template-columns:1fr;gap:8px;}}
+
+  /* ===== Projects ===== */
+  .proj-grid{display:flex;flex-direction:column;gap:1px;background:var(--line);}
+  .proj{
+    background:var(--bg);padding:40px 36px;
+    display:grid;grid-template-columns:280px 1fr;gap:36px;
+  }
+  .proj-head .pname{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--teal-bright);letter-spacing:0.01em;}
+  .proj-head .ptype{font-size:14px;color:var(--slate);margin-top:8px;line-height:1.6;}
+  .proj-head .pdate{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);margin-top:16px;}
+  .proj-body ul{padding-left:18px;}
+  .proj-body ul li{margin-bottom:10px;font-size:14.5px;color:var(--paper-dim);line-height:1.75;}
+  .proj-body ul li::marker{color:var(--amber);}
+  .proj-body .metrics{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+  .metric-chip{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    background:var(--bg-soft);border:1px solid var(--line);
+    padding:6px 12px;border-radius:2px;color:var(--teal-bright);
+  }
+  @media (max-width:780px){.proj{grid-template-columns:1fr;gap:18px;}}
+
+  /* ===== Leadership / extracurricular ===== */
+  .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .lead-card{border:1px solid var(--line);padding:32px;border-radius:2px;}
+  .lead-card .role{font-size:13px;color:var(--amber);font-family:'JetBrains Mono',monospace;margin-bottom:8px;text-transform:lowercase;}
+  .lead-card h3{font-size:20px;margin-bottom:14px;}
+  .lead-card ul{padding-left:18px;}
+  .lead-card ul li{margin-bottom:8px;font-size:14.5px;color:var(--paper-dim);line-height:1.7;}
+  .lead-card ul li::marker{color:var(--teal);}
+  @media (max-width:880px){.lead-grid{grid-template-columns:1fr;}}
+
+  /* ===== Contact / footer ===== */
+  .contact{text-align:left;}
+  .contact h2{font-size:clamp(32px,6vw,56px);max-width:760px;line-height:1.15;}
+  .contact-grid{display:flex;gap:60px;margin-top:52px;flex-wrap:wrap;}
+  .contact-item .label{font-size:12px;color:var(--slate);text-transform:lowercase;font-family:'JetBrains Mono',monospace;margin-bottom:8px;}
+  .contact-item a, .contact-item .val{
+    font-family:'Fraunces',serif;font-size:22px;color:var(--paper);text-decoration:none;
+    border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .2s,color .2s;
+  }
+  .contact-item a:hover{color:var(--teal-bright);border-color:var(--teal-bright);}
+  footer{padding:36px 0;text-align:center;font-size:12px;color:var(--slate);font-family:'JetBrains Mono',monospace;border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">M.J. <span>—</span> CH24B066</div>
+    <div class="nav-links">
+      <a href="#about">Profile</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="wrap">
+    <div class="eyebrow">batch 2024 — chemical engineering, IIT Madras</div>
+    <h1>Madhura Joshi builds <em>pipelines</em> — chemical, computational, and creative.</h1>
+    <p class="lede">
+      A chemical engineering undergraduate at IIT Madras applying process-engineering rigor to
+      machine learning: data preprocessing, model evaluation, and pipeline design across
+      classification, regression, and clustering problems — alongside leadership roles
+      spanning outreach and the arts.
+    </p>
+    <div class="hero-meta">
+      <div class="item"><div class="label">cgpa</div><div class="val">7.86 / 10</div></div>
+      <div class="item"><div class="label">jee advanced</div><div class="val">AIR 9,060 / 1.5L+</div></div>
+      <div class="item"><div class="label">jee mains</div><div class="val">99.63 pct / 14L+</div></div>
+      <div class="item"><div class="label">based in</div><div class="val">Chennai, India</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Profile</h2>
+      <span class="section-tag">stage / input</span>
+    </div>
+    <div class="summary-grid">
+      <p class="lead-text">
+        Currently a third-year B.Tech student in Chemical Engineering, Madhura has spent the
+        past year building an applied machine learning portfolio — covering
+        <strong>credit risk scoring</strong>, <strong>health risk stratification</strong>,
+        <strong>customer segmentation</strong>, and <strong>deep learning regression</strong> —
+        while completing an ML internship and leading a 35-member creative contingent at
+        IIT Madras. She brings a process-driven mindset: clean data pipelines, leakage-free
+        preprocessing, and metrics chosen to match the cost of being wrong.
+      </p>
+      <div class="stat-stack">
+        <div class="stat">
+          <div class="num">0.93</div>
+          <div class="desc">accuracy — NovaGen health risk model</div>
+        </div>
+        <div class="stat">
+          <div class="num">4</div>
+          <div class="desc">end-to-end ML projects, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="num">35</div>
+          <div class="desc">member contingent led, Fine Arts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Education</h2>
+      <span class="section-tag">academic record</span>
+    </div>
+    <table class="edu-table">
+      <thead>
+        <tr><th>Program</th><th>Institute</th><th>Score</th><th>Year</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prog">B.Tech, Chemical Engineering</div></td>
+          <td><div class="inst">Indian Institute of Technology, Madras</div></td>
+          <td class="score">7.86 CGPA</td>
+          <td class="yr">2028*</td>
+        </tr>
+        <tr>
+          <td><div class="prog">Class XII (HSC)</div></td>
+          <td><div class="inst">Sunderrao Solanke Mahavidyalaya</div></td>
+          <td class="score">86.17%</td>
+          <td class="yr">2024</td>
+        </tr>
+        <tr>
+          <td><div class="prog">Class X (SSC)</div></td>
+          <td><div class="inst">Siddheshwar Madhyamik Vidyalaya</div></td>
+          <td class="score">96.60%</td>
+          <td class="yr">2022</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul class="achv-list">
+      <li>99.63 percentile in JEE Mains 2024 among 14L+ candidates — CRL 5,950</li>
+      <li>All India Rank 9,060 in JEE Advanced 2024 among 1.5L+ candidates</li>
+      <li>Maharashtra Government merit scholarship, ₹10,000/month, awarded on JEE Advanced rank</li>
+      <li>99.70 percentile in MHT-CET among several lakh candidates</li>
+      <li>All India Rank 3,799 in VITEEE among 2.3 lakh+ applicants</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS & TOOLS -->
+<section id="skills">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Skills &amp; tools</h2>
+      <span class="section-tag">stage / process</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>core skills</h3>
+        <div class="tag-row">
+          <span class="tag">Machine learning</span>
+          <span class="tag">Deep learning</span>
+          <span class="tag">Data analysis</span>
+          <span class="tag">Data preprocessing</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Data visualization</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>languages</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>libraries &amp; frameworks</h3>
+        <div class="tag-row">
+          <span class="tag">PyTorch</span>
+          <span class="tag">TorchVision</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">React</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>tools &amp; software</h3>
+        <div class="tag-row">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">Anaconda</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Canva</span>
+          <span class="tag">LaTeX</span>
+        </div>
+      </div>
+      <div class="skill-card" style="grid-column: span 2;">
+        <h3>coursework &amp; certifications</h3>
+        <div class="tag-row">
+          <span class="tag">Functions of several variables</span>
+          <span class="tag">Programming, data structures &amp; algorithms (Python)</span>
+          <span class="tag">Machine learning foundations</span>
+          <span class="tag">Probability, stochastic processes &amp; statistics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Experience</h2>
+      <span class="section-tag">stage / process</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">May 2025 —<br>June 2025</div>
+        <div>
+          <h3>Machine learning intern</h3>
+          <div class="org">Launched Global</div>
+          <ul>
+            <li>Developed end-to-end machine learning models in Python, covering data preprocessing, exploratory data analysis, and feature engineering to surface business insights.</li>
+            <li>Built, evaluated, and fine-tuned predictive models with Scikit-learn, Pandas, and NumPy, applying optimization techniques to improve model accuracy and performance.</li>
+            <li>Streamlined data pipelines and visualized key trends to communicate findings to team leads.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Projects</h2>
+      <span class="section-tag">stage / output</span>
+    </div>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj">
+      <div class="proj-head">
+        <div class="pname">CreditWise</div>
+        <div class="ptype">Predictive machine learning system for loan approvals</div>
+        <div class="pdate">March 2026</div>
+      </div>
+      <div class="proj-body">
+        <ul>
+          <li>Engineered a predictive credit scoring pipeline using Scikit-learn to automate bank risk classification, applying an optimized Gaussian Naive Bayes classifier to high-dimensional applications.</li>
+          <li>Built data preprocessing pipelines with multi-strategy numerical feature imputation and scaling, preventing leakage between training and test sets.</li>
+          <li>Evaluated classification performance to reach 0.80 precision and 0.74 recall, minimizing false-positive risk assignments.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric-chip">precision 0.80</span>
+          <span class="metric-chip">recall 0.74</span>
+          <span class="metric-chip">Gaussian Naive Bayes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div class="pname">NovaGen</div>
+        <div class="ptype">Predictive health scoring &amp; risk stratification system</div>
+        <div class="pdate">March 2026</div>
+      </div>
+      <div class="proj-body">
+        <ul>
+          <li>Engineered a population health scoring pipeline using Scikit-learn to automate risk classification with an optimized Random Forest classifier across high-dimensional physiological features.</li>
+          <li>Built preprocessing pipelines with multi-strategy feature standardization and categorical encoding, preventing leakage between training and test matrices.</li>
+          <li>Built ensemble voting classifiers reaching 0.93 accuracy and 0.958 recall, minimizing false-negative risk assignments.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric-chip">accuracy 0.93</span>
+          <span class="metric-chip">recall 0.958</span>
+          <span class="metric-chip">Random Forest / ensemble</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div class="pname">SmartCart</div>
+        <div class="ptype">Unsupervised customer segmentation &amp; behavioral analytics</div>
+        <div class="pdate">April 2026</div>
+      </div>
+      <div class="proj-body">
+        <ul>
+          <li>Engineered an unsupervised customer segmentation pipeline using Scikit-learn to automate behavioral clustering with K-Means on high-dimensional transaction features.</li>
+          <li>Built preprocessing pipelines with multi-strategy missing-value imputation and principal component transformations, preventing distortion between demographic and behavioral metrics.</li>
+          <li>Used within-cluster variance and knee-point detection to identify distinct cluster cohorts, minimizing noise to maximize engagement accuracy.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric-chip">K-Means clustering</span>
+          <span class="metric-chip">PCA</span>
+          <span class="metric-chip">knee-point detection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div class="pname">JouleNet</div>
+        <div class="ptype">Deep learning power generation &amp; predictive analytics framework</div>
+        <div class="pdate">May 2026</div>
+      </div>
+      <div class="proj-body">
+        <ul>
+          <li>Engineered a deep learning regression pipeline using PyTorch to automate energy output forecasting with a multi-layer neural network on high-dimensional thermodynamic features.</li>
+          <li>Built preprocessing pipelines with multi-strategy feature scaling and PyTorch tensor transformations, preventing structural data leakage between training and test matrices.</li>
+          <li>Monitored mean squared error loss to capture convergence trends, minimizing optimization noise to maximize prediction accuracy.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric-chip">PyTorch</span>
+          <span class="metric-chip">neural network regression</span>
+          <span class="metric-chip">MSE loss monitoring</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Leadership &amp; activities</h2>
+      <span class="section-tag">stage / catalyst</span>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card">
+        <div class="role">May 2025 — June 2026</div>
+        <h3>Club head, Fine Arts — Sangam, IIT Madras</h3>
+        <ul>
+          <li>Directly manage a multi-tiered team of 9 coordinators and a 35-member contingent, driving planning, financial budgeting, and cross-functional execution of major campus events.</li>
+          <li>Boosted event attendance and audience engagement by 20% through targeted marketing campaigns, strategic outreach, and interactive promotional strategies.</li>
+        </ul>
+      </div>
+      <div class="lead-card">
+        <div class="role">May 2025 — present</div>
+        <h3>Business executive, Team AMOGH</h3>
+        <ul>
+          <li>Represented the team at high-profile technical competitions, including research conclaves at IIT Madras, Gujarat Robofest 2025, and the opening round of TEKNOFEST.</li>
+          <li>Ideated and designed corporate pitches and outreach materials, converting 50+ new companies.</li>
+        </ul>
+      </div>
+      <div class="lead-card" style="grid-column: span 2;">
+        <div class="role">Inter IIT contingent</div>
+        <h3>Fine arts — costume design &amp; charcoal art</h3>
+        <ul>
+          <li>Represented IIT Madras in Fine Arts at Inter IIT Cultural Meet 7.0 (Costume Design) and served as Contingent Lead, Fine Arts, at Inter IIT Cultural Meet 8.0.</li>
+          <li>Coordinated a team of 15 members, fostering collaboration and efficient execution of activities.</li>
+          <li>Placed 6th in Costume Design and 7th in Charcoal Art at Inter IIT Cultural Meet 8.0.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="pipeline"><div class="node"></div></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2 style="font-size:18px;">Contact</h2>
+      <span class="section-tag">stage / next step</span>
+    </div>
+    <h2>Open to ML / data internships and collaborations.</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="label">email</div>
+        <a href="mailto:ch24b066@smail.iitm.ac.in">ch24b066@smail.iitm.ac.in</a>
+      </div>
+      <div class="contact-item">
+        <div class="label">linkedin</div>
+        <a href="#">linkedin.com/in/madhura-joshi</a>
+      </div>
+      <div class="contact-item">
+        <div class="label">github</div>
+        <a href="#">github.com/madhura-joshi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Madhura Joshi — CH24B066 — Indian Institute of Technology Madras — built 2026
+</footer>
+
+</body>
+</html>
